@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercise Calorie Calculator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 50px;
+    }
+
+    select, input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+      width: 200px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    #result {
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Calorie Burn Calculator</h1>
+
+  <!-- Exercise -->
+  <div>
+    <label>Choose an exercise:</label><br>
+    <select id="exercise">
+      <option value="0.4">Push-ups</option>
+      <option value="0.5">Sit-ups</option>
+      <option value="0.6">Squats</option>
+      <option value="0.7">Jumping Jacks</option>
+    </select>
+  </div>
+
+  <!-- Reps -->
+  <div>
+    <label>How many reps per day?</label><br>
+    <input type="number" id="reps" placeholder="e.g. 30">
+  </div>
+
+  <!-- Days -->
+  <div>
+    <label>How many days?</label><br>
+    <input type="number" id="days" placeholder="e.g. 5">
+  </div>
+
+  <!-- Button -->
+  <button onclick="calculateCalories()">Calculate</button>
+
+  <!-- Result -->
+  <div id="result"></div>
+
+  <script>
+    function calculateCalories() {
+      let caloriesPerRep = document.getElementById("exercise").value;
+      let reps = document.getElementById("reps").value;
+      let days = document.getElementById("days").value;
+
+      if (reps <= 0 || days <= 0) {
+        document.getElementById("result").innerText =
+          "Please enter valid numbers.";
+        return;
+      }
+
+      let totalCalories = caloriesPerRep * reps * days;
+      totalCalories = totalCalories.toFixed(1);
+
+      document.getElementById("result").innerText =
+        "You burned about " + totalCalories + " calories!";
+    }
+  </script>
+
+</body>
+</html>
